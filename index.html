@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081426">
+<title>REX Dashboard</title>
+<style>
+:root{--bg:#07111f;--panel:#0e1d32;--panel2:#122640;--line:#203954;--blue:#48a9ff;--cyan:#8bd5ff;--text:#edf6ff;--muted:#91a8c0;--good:#49d6a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#102d4b 0,transparent 34%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#081426ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:900;letter-spacing:2px;font-size:19px}.brand span{color:var(--cyan)}.sub{font-size:11px;color:var(--muted);letter-spacing:2px}
+.wrap{max-width:1100px;margin:auto;padding:20px 14px 50px}.hero{padding:24px;border:1px solid #285078;border-radius:20px;background:linear-gradient(120deg,#102b49,#0d1b30 70%);margin-bottom:18px}.hero h1{margin:0 0 8px;font-size:25px}.hero p{margin:0;color:var(--muted);line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.stat,.panel{background:linear-gradient(145deg,var(--panel),#0b192b);border:1px solid var(--line);border-radius:16px;padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:8px;color:var(--cyan)}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:15px}.side{align-self:start;position:sticky;top:78px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:9px}.nav{width:100%;border:0;background:transparent;color:var(--muted);padding:12px;text-align:right;border-radius:10px;font:inherit;cursor:pointer}.nav.active,.nav:hover{background:#173454;color:white}.content{min-width:0}.section{display:none}.section.active{display:block}.panel{margin-bottom:14px}.panel h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px;line-height:1.8}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#081629;color:var(--text);font:inherit;outline:none}textarea{min-height:100px;resize:vertical}
+button.primary,button.soft,button.danger{border:0;border-radius:10px;padding:11px 15px;font:inherit;cursor:pointer;margin-top:12px}button.primary{background:linear-gradient(90deg,#1686df,#45b8ff);color:#031426;font-weight:800}button.soft{background:#1a3858;color:var(--text)}button.danger{background:#552637;color:#ffdce5}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.pill{display:inline-block;padding:5px 9px;border:1px solid #2b557b;border-radius:99px;color:var(--cyan);font-size:11px}.item{padding:12px;border:1px solid var(--line);border-radius:12px;margin:9px 0;background:#0a192b}.item b{display:block;margin-bottom:4px}.notice{border-right:3px solid var(--blue);padding:10px 12px;background:#10243b;border-radius:8px;color:#cfe8ff;font-size:13px;line-height:1.8}
+footer{text-align:center;color:#7189a3;font-size:11px;margin-top:24px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.side{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:4px}.nav{text-align:center;padding:10px;font-size:13px}.hero{padding:19px}.hero h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">𝑹𝑬𝑿 <span>DASHBOARD</span></div><div class="sub">CONTROL CENTER</div></div><span class="pill">نسخة تجريبية</span></header>
+<main class="wrap">
+<div class="hero"><h1>مرحبًا بك في لوحة تحكم REX</h1><p>تحكم مرتب وبسيط في إعدادات مجتمعك من الجوال. هذه نسخة واجهة أولية تحفظ تعديلاتك محليًا على نفس الجهاز.</p></div>
+<div class="grid">
+<div class="stat"><small>الأنظمة</small><strong>06</strong></div><div class="stat"><small>أقسام اللوحة</small><strong>07</strong></div><div class="stat"><small>حالة الموقع</small><strong style="font-size:18px;color:var(--good)">جاهز للمعاينة</strong></div><div class="stat"><small>الربط بالبوت</small><strong style="font-size:17px;color:#ffc477">غير مربوط</strong></div>
+</div>
+<div class="layout">
+<nav class="side">
+<button class="nav active" data-tab="home">⌂　الرئيسية</button>
+<button class="nav" data-tab="bot">⚙　إعدادات البوت</button>
+<button class="nav" data-tab="rules">▤　القوانين</button>
+<button class="nav" data-tab="leave">◷　الإجازات</button>
+<button class="nav" data-tab="apps">▣　التقديمات</button>
+<button class="nav" data-tab="roles">♙　الرتب والصلاحيات</button>
+<button class="nav" data-tab="logs">≡　السجلات</button>
+</nav>
+<div class="content">
+<section class="section active" id="home"><div class="panel"><h2>نظرة عامة</h2><p class="muted">هذه لوحة تجريبية لتجربة شكل الأقسام والتنقل بينها. الأرقام المعروضة تجريبية وليست بيانات مباشرة من Discord.</p><div class="notice">مهم: لا تدخل رمز البوت أو كلمة مرور Discord في هذه الصفحة. تسجيل الدخول والربط الحقيقي يحتاجان خادمًا آمنًا.</div></div><div class="panel"><h2>اختصارات</h2><div class="row"><button class="soft" onclick="go('rules')">تعديل القوانين</button><button class="soft" onclick="go('leave')">إعداد الإجازات</button><button class="soft" onclick="go('roles')">الصلاحيات</button></div></div></section>
+<section class="section" id="bot"><div class="panel"><h2>إعدادات البوت</h2><label>اسم المجتمع</label><input id="community" value="𝑹𝑬𝑿 𝑪𝑶𝑴𝑴𝑼𝑵𝑰𝑻𝒀"><label>لون الواجهة</label><select id="accent"><option value="blue">أزرق ملكي</option><option value="cyan">أزرق سماوي</option><option value="silver">فضي</option></select><label>رابط دعوة البوت (اختياري)</label><input id="invite" placeholder="ضع رابط الدعوة هنا"><button class="primary" onclick="save('bot')">حفظ الإعدادات على هذا الجهاز</button><p class="muted" id="botMsg"></p></div></section>
+<section class="section" id="rules"><div class="panel"><h2>محرر القوانين</h2><label>القوانين العامة</label><textarea id="general">1. احترام جميع الأعضاء.\n2. يمنع السبام والإزعاج.\n3. الالتزام بتعليمات الإدارة.</textarea><label>قوانين الاحترام والتعامل</label><textarea id="respect">1. يمنع التقليل من الآخرين.\n2. يمنع نشر المعلومات الخاصة.\n3. حل الخلافات بهدوء.</textarea><label>نظام العقوبات</label><textarea id="penalties">مخالفة بسيطة: تنبيه.\nتكرار المخالفة: إنذار.\nالمخالفات الجسيمة: إجراء إداري مناسب.</textarea><button class="primary" onclick="save('rules')">حفظ القوانين</button><p class="muted" id="rulesMsg"></p></div></section>
+<section class="section" id="leave"><div class="panel"><h2>نظام الإجازات</h2><div class="notice">إعدادات مقترحة كبداية، ويمكن تعديلها لاحقًا حسب رتب السيرفر.</div><div class="row"><div><label>أقصى مدة للإدارة العادية (أيام)</label><input id="normalDays" type="number" min="1" max="30" value="7"></div><div><label>أقصى مدة للإدارة العليا (أيام)</label><input id="seniorDays" type="number" min="1" max="60" value="14"></div></div><label>رتبة الإجازة (اسم الرتبة أو ID)</label><input id="leaveRole" placeholder="اكتب رتبة الإجازة"><label>قناة مراجعة الإدارة</label><input id="normalChannel" placeholder="اسم القناة أو ID"><label>قناة مراجعة الإدارة العليا</label><input id="seniorChannel" placeholder="اسم القناة أو ID"><button class="primary" onclick="save('leave')">حفظ إعدادات الإجازات</button><p class="muted" id="leaveMsg"></p></div></section>
+<section class="section" id="apps"><div class="panel"><h2>التقديمات</h2><label>اسم نظام التقديم</label><input id="appName" value="التقديم الإداري"><label>قناة استقبال الطلبات</label><input id="appChannel" placeholder="اسم القناة أو ID"><label>رسالة لوحة التقديم</label><textarea id="appText">أهلًا بك في تقديم الإدارة لدى REX. تأكد من قراءة الشروط قبل إرسال طلبك.</textarea><button class="primary" onclick="save('apps')">حفظ إعدادات التقديم</button><p class="muted" id="appsMsg"></p></div></section>
+<section class="section" id="roles"><div class="panel"><h2>الرتب والصلاحيات</h2><label>رتب مراجعة الإدارة العادية</label><textarea id="reviewRoles" placeholder="اكتب كل رتبة في سطر"></textarea><label>رتب مراجعة الإدارة العليا</label><textarea id="seniorRoles" placeholder="اكتب كل رتبة في سطر"></textarea><label>الأشخاص المسموح لهم بإدارة الداشبورد</label><textarea id="dashboardAdmins" placeholder="اكتب Discord User ID لكل شخص في سطر"></textarea><button class="primary" onclick="save('roles')">حفظ الصلاحيات</button><p class="muted" id="rolesMsg"></p></div></section>
+<section class="section" id="logs"><div class="panel"><h2>سجل التعديلات</h2><p class="muted">يعرض هذا السجل التعديلات التي تحفظها من هذه المعاينة على هذا الجهاز فقط.</p><div id="logList"><div class="item">لا توجد تعديلات محفوظة بعد.</div></div><button class="danger" onclick="clearLogs()">مسح سجل المعاينة</button></div></section>
+</div></div>
+<footer>REX DASHBOARD · واجهة تجريبية مستقلة · لا يوجد اتصال مباشر ببوت Discord حتى الآن</footer>
+</main>
+<script>
+const tabs=document.querySelectorAll('.nav');
+function go(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+tabs.forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+const fields={bot:['community','accent','invite'],rules:['general','respect','penalties'],leave:['normalDays','seniorDays','leaveRole','normalChannel','seniorChannel'],apps:['appName','appChannel','appText'],roles:['reviewRoles','seniorRoles','dashboardAdmins']};
+function save(group){let data=JSON.parse(localStorage.getItem('rex_data')||'{}');data[group]={};fields[group].forEach(id=>data[group][id]=document.getElementById(id).value);localStorage.setItem('rex_data',JSON.stringify(data));let logs=JSON.parse(localStorage.getItem('rex_logs')||'[]');logs.unshift(new Date().toLocaleString('ar-SA')+' — حفظ قسم '+group);localStorage.setItem('rex_logs',JSON.stringify(logs.slice(0,20)));document.getElementById(group+'Msg').textContent='تم حفظ التعديلات على هذا الجهاز بنجاح.';renderLogs()}
+function load(){let data=JSON.parse(localStorage.getItem('rex_data')||'{}');Object.values(fields).flat().forEach(id=>{for(const group of Object.keys(data)){if(data[group]&&data[group][id]!==undefined&&document.getElementById(id))document.getElementById(id).value=data[group][id]}});renderLogs()}
+function renderLogs(){let logs=JSON.parse(localStorage.getItem('rex_logs')||'[]');document.getElementById('logList').innerHTML=logs.length?logs.map(x=>'<div class="item">'+x+'</div>').join(''):'<div class="item">لا توجد تعديلات محفوظة بعد.</div>'}
+function clearLogs(){localStorage.removeItem('rex_logs');renderLogs()}
+load();
+</script>
+</body></html>
